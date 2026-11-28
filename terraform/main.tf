@@ -7,7 +7,8 @@ module "ec2" {
 }
 
 module "iam" {
-  source = "./modules/iam"
+  source               = "./modules/iam"
+  monitoring_role_name = var.monitoring_role_name
 }
 
 module "sns" {

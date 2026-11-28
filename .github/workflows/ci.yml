@@ -1,9 +1,9 @@
 name: CloudWatch Buddy CI
-
 on:
   push:
   pull_request:
-
+permissions:
+  contents: read
 jobs:
   python-tests:
     runs-on: ubuntu-latest
@@ -12,19 +12,15 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - name: Install dependencies
-        run: pip install -r requirements.txt
-      - name: Run tests
-        run: python -m pytest tests/ -v
-
+      - run: pip install -r requirements.txt pytest-cov ruff pip-audit
+      - run: ruff check --select E9,F63,F7,F82 src tests
+      - run: python -m pytest tests/ -v --cov=src --cov-report=term-missing
+      - run: pip-audit
   terraform-validation:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
       - uses: hashicorp/setup-terraform@v3
-      - name: Terraform format check
-        run: terraform -chdir=terraform fmt -check -recursive
-      - name: Terraform initialization
-        run: terraform -chdir=terraform init -backend=false
-      - name: Terraform validation
-        run: terraform -chdir=terraform validate
+      - run: terraform -chdir=terraform fmt -check -recursive
+      - run: terraform -chdir=terraform init -backend=false
+      - run: terraform -chdir=terraform validate

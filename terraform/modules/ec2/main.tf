@@ -22,11 +22,11 @@ resource "aws_security_group" "monitoring" {
 resource "aws_instance" "monitored" {
   count = var.instance_count
 
-  ami           = data.aws_ssm_parameter.ami.value
-  instance_type = var.instance_type
-
-  vpc_security_group_ids = [aws_security_group.monitoring.id]
-  monitoring             = var.detailed_monitoring
+  ami                         = data.aws_ssm_parameter.ami.value
+  instance_type               = var.instance_type
+  associate_public_ip_address = false
+  vpc_security_group_ids      = [aws_security_group.monitoring.id]
+  monitoring                  = var.detailed_monitoring
 
   root_block_device {
     volume_size = 8
