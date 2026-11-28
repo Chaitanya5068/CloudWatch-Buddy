@@ -1,0 +1,8 @@
+aws_region          = "ap-south-1"
+instance_count      = 2
+instance_type       = "t3.micro"
+cpu_threshold       = 80
+metric_period       = 300
+evaluation_periods  = 2
+detailed_monitoring = false
+alert_email         = "your-email@example.com"
