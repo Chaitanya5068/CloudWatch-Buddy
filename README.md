@@ -28,3 +28,7 @@ Reports and logs are local and excluded from Git. The monitor returns nonzero on
 See [architecture](docs/architecture.md), [setup](docs/setup-guide.md) and [testing](docs/testing-guide.md). CI runs tests, lint, dependency auditing and Terraform validation, not deployment.
 
 Clean up billable resources with scripts/destroy.ps1.
+
+## Offline demo
+
+Run `python -m src.main --demo` from the repository root after installing requirements. No AWS credentials or resources are needed. Six simulated instances exercise the real monitoring pipeline and generate CSV reports and rotating logs in the configured directories. Demo IDs start with `i-demo-`; logs explicitly identify demo mode. Default settings produce HEALTHY, WARNING, NOT_RUNNING, CRITICAL, NO_DATA and STALE_DATA. Custom thresholds can change classifications (a threshold of 100 cannot produce a CPU warning). The stale response is deliberately injected even if older than the live query window. No SNS email is sent. Run without `--demo` for live monitoring.
