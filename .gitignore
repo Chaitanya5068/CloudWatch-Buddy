@@ -24,3 +24,8 @@ logs/*
 # IDE
 .vscode/
 .idea/
+
+# Local quality reports
+.coverage
+htmlcov/
+.ruff_cache/
