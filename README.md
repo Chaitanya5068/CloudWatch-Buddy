@@ -1,34 +1,104 @@
 # CloudWatch Buddy
 
-Python and Terraform automation for EC2 monitoring, CloudWatch alarms and SNS notifications.
+**AWS resource monitoring and alert automation with Python and Terraform.**
+
+[![CI](https://github.com/Chaitanya5068/CloudWatch-Buddy/actions/workflows/ci.yml/badge.svg?branch=feature%2Fproject-completion)](https://github.com/Chaitanya5068/CloudWatch-Buddy/actions/workflows/ci.yml)
+
+CloudWatch Buddy discovers tagged EC2 instances, collects CPU metrics and status checks, classifies resource health, and generates timestamped CSV reports and rotating application logs. Terraform defines the AWS infrastructure and independent CloudWatch-to-SNS alerting pipeline.
+
+## Project status
+
+Offline monitoring verified on Windows: **28 passing tests, 96.05% statement coverage**, Ruff passed, no known dependency vulnerabilities reported by pip-audit (29 November 2026). GitHub CI passed for the demo implementation. Live AWS deployment and email delivery remain unverified.
+
+## Features
+
+- Tag-based EC2 discovery and status checks using Boto3.
+- CPU threshold and stale metric detection, with per-instance error handling.
+- CSV reporting with spreadsheet formula-injection mitigation.
+- Modular Terraform for EC2, IAM, CloudWatch and SNS.
+- PowerShell deployment, monitoring, scheduling and cleanup scripts.
+- Credential-free demo mode using six simulated instances.
+- GitHub Actions validation without AWS deployment.
 
 ## Architecture
 
-Terraform provisions EC2, a read-only monitoring policy, CloudWatch alarms and dashboard, and SNS email subscriptions. Python discovers tagged instances, reads health and CPU metrics, detects stale data, and produces timestamped CSV reports and rotating logs. CloudWatch alerts independently of Python.
+See the [AWS architecture and workflow diagrams](docs/architecture.md).
 
-## Quick start (Windows PowerShell)
+## Quick start: offline demo
+
+Python 3.12 or newer is recommended (CI uses 3.12; local testing used 3.14).
 
 ```powershell
+git clone -b feature/project-completion https://github.com/Chaitanya5068/CloudWatch-Buddy.git
+cd CloudWatch-Buddy
 python -m venv .venv
-.\.venv\Scripts\python.exe -m pip install -r requirements.txt
-Copy-Item .env.example .env
-Copy-Item terraform/terraform.tfvars.example terraform/terraform.tfvars
-.\scripts\deploy.ps1
+.\.venv\Scripts\Activate.ps1
+python -m pip install -r requirements.txt
+python -m src.main --demo
 ```
 
-Before deploying, configure approved AWS credentials and replace the example alert email. Deployment is billable and requires confirmation. Confirm SNS email and ensure the Python principal has the monitoring policy. Optionally set monitoring_role_name to attach the policy to an existing role. Run scripts/sync_config.ps1 and copy its output into .env.
+No AWS credentials are required. Reports are written to reports/ and logs to logs/ by default.
+
+| Demo instance | CPU | Health |
+|---|---:|---|
+| i-demo-1 | 24% | HEALTHY |
+| i-demo-2 | 92% | WARNING |
+| i-demo-3 | — | NOT_RUNNING |
+| i-demo-4 | 45% | CRITICAL |
+| i-demo-5 | — | NO_DATA |
+| i-demo-6 | 35% | STALE_DATA |
+
+[Demo evidence and sample outputs](docs/demo-evidence.md) · [Sample CSV](docs/examples/demo-summary.csv) · [Sample log](docs/examples/demo-monitoring.log.txt)
+
+## Repository structure
+
+```text
+src/                 Python monitoring application
+  core/              Health analysis and orchestration
+  services/          EC2, CloudWatch and SNS adapters
+  utils/             CSV reporting and rotating logs
+  demo.py            Offline simulated AWS responses
+terraform/           Infrastructure configuration
+  modules/           EC2, IAM, CloudWatch, SNS
+scripts/             PowerShell automation
+tests/               Unit and offline integration tests
+docs/                Architecture, setup, testing and evidence
+.github/workflows/   CI quality gates
+```
+
+## Live AWS setup (not yet validated)
+
+Use approved AWS credentials, a default VPC, Terraform >=1.5, and an email address you control. Follow the [setup guide](docs/setup-guide.md) before deploying. Review the plan and costs; deployment requires explicit confirmation. Confirm SNS and grant the runtime principal the monitoring policy. Synchronize Terraform outputs with Python configuration.
 
 ```powershell
+.\scripts\deploy.ps1
+.\scripts\sync_config.ps1
+# Copy printed settings into .env before running:
 .\scripts\run_monitor.ps1
-.\.venv\Scripts\python.exe -m pytest tests/ -v
 ```
 
-Reports and logs are local and excluded from Git. The monitor returns nonzero on API errors, including partial failures. No inbound access or public IPv4 is configured. A default VPC is required.
+Clean up billable resources using scripts/destroy.ps1. Do not commit credentials, Terraform state or real reports.
 
-See [architecture](docs/architecture.md), [setup](docs/setup-guide.md) and [testing](docs/testing-guide.md). CI runs tests, lint, dependency auditing and Terraform validation, not deployment.
+## Quality checks
 
-Clean up billable resources with scripts/destroy.ps1.
+```powershell
+python -m pip install pytest-cov ruff pip-audit
+ruff check src tests
+python -m pytest tests/ -v --cov=src --cov-report=term-missing --cov-fail-under=85
+python -m pip_audit
+terraform -chdir=terraform fmt -check -recursive
+terraform -chdir=terraform init -backend=false
+terraform -chdir=terraform validate
+```
 
-## Offline demo
+## Documentation
 
-Run `python -m src.main --demo` from the repository root after installing requirements. No AWS credentials or resources are needed. Six simulated instances exercise the real monitoring pipeline and generate CSV reports and rotating logs in the configured directories. Demo IDs start with `i-demo-`; logs explicitly identify demo mode. Default settings produce HEALTHY, WARNING, NOT_RUNNING, CRITICAL, NO_DATA and STALE_DATA. Custom thresholds can change classifications (a threshold of 100 cannot produce a CPU warning). The stale response is deliberately injected even if older than the live query window. No SNS email is sent. Run without `--demo` for live monitoring.
+- [Architecture and workflows](docs/architecture.md)
+- [Setup and deployment](docs/setup-guide.md)
+- [Testing guide](docs/testing-guide.md)
+- [Technical reference](docs/technical-reference.md)
+- [Demo evidence](docs/demo-evidence.md)
+
+## Limitations
+
+The demo does not call AWS or send SNS email. Python warnings use a single latest datapoint; CloudWatch alarms use configured evaluation periods. The default VPC must exist. The project is a learning lab, not a production monitoring service.

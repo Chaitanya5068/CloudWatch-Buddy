@@ -1,0 +1,8 @@
+2026-11-29 01:43:47,420 | INFO | DEMO MODE: simulated data only; no AWS calls
+2026-11-29 01:43:47,421 | INFO | Instance=i-demo-1 Health=HEALTHY
+2026-11-29 01:43:47,421 | INFO | Instance=i-demo-2 Health=WARNING
+2026-11-29 01:43:47,421 | INFO | Instance=i-demo-3 Health=NOT_RUNNING
+2026-11-29 01:43:47,421 | INFO | Instance=i-demo-4 Health=CRITICAL
+2026-11-29 01:43:47,422 | INFO | Instance=i-demo-5 Health=NO_DATA
+2026-11-29 01:43:47,422 | INFO | Instance=i-demo-6 Health=STALE_DATA
+2026-11-29 01:43:47,423 | INFO | Report generated: reports\ec2_report_20261128_201347_422922.csv
