@@ -83,7 +83,11 @@ Clean up billable resources using scripts/destroy.ps1. Do not commit credentials
 
 Two t3.micro instances were deployed in us-east-1. The Python application discovered both, collected CPU utilization (0.24% and 0.15%) and generated a CSV report. Initial UNKNOWN classifications reflected initializing instance checks; subsequent AWS status checks were OK for both. The dashboard displayed live metrics, all four alarms were OK before testing, and a manually triggered CPU alarm delivered an SNS email.
 
-The notification test did not generate an actual CPU threshold breach. Final Python HEALTHY classification, alarm recovery and infrastructure cleanup remain pending evidence.
+The notification test did not generate an actual CPU threshold breach. Final Python HEALTHY classification and alarm recovery were not evidenced.
+
+### Infrastructure cleanup
+
+Cleanup verification on 2 December 2026 showed an empty Terraform state, both EC2 instances terminated, no matching CloudWatch alarms or dashboard, no matching SNS topic, no project-tagged EBS volumes, and no matching IAM monitoring policy or security group. These checks cover the identified project resources, not unrelated or untagged resources or historical AWS charges.
 
 [Sanitized live validation results](docs/live-validation.md)
 
