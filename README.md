@@ -8,7 +8,7 @@ CloudWatch Buddy discovers tagged EC2 instances, collects CPU metrics and status
 
 ## Project status
 
-Offline monitoring verified on Windows: **28 passing tests, 96.05% statement coverage**, Ruff passed, no known dependency vulnerabilities reported by pip-audit (29 November 2026). GitHub CI passed for the demo implementation. Live AWS deployment and email delivery remain unverified.
+Offline monitoring verified on Windows: **28 passing tests, 96.05% statement coverage**, Ruff passed, no known dependency vulnerabilities reported by pip-audit (29 November 2026). GitHub CI passed for the demo implementation. Live AWS deployment, EC2 metric collection, dashboard visualization and CloudWatch-to-SNS email delivery were verified on 2 December 2026 in us-east-1. See [live validation evidence](docs/live-validation.md).
 
 ## Features
 
@@ -66,7 +66,7 @@ docs/                Architecture, setup, testing and evidence
 .github/workflows/   CI quality gates
 ```
 
-## Live AWS setup (not yet validated)
+## Live AWS setup
 
 Use approved AWS credentials, a default VPC, Terraform >=1.5, and an email address you control. Follow the [setup guide](docs/setup-guide.md) before deploying. Review the plan and costs; deployment requires explicit confirmation. Confirm SNS and grant the runtime principal the monitoring policy. Synchronize Terraform outputs with Python configuration.
 
@@ -78,6 +78,14 @@ Use approved AWS credentials, a default VPC, Terraform >=1.5, and an email addre
 ```
 
 Clean up billable resources using scripts/destroy.ps1. Do not commit credentials, Terraform state or real reports.
+
+## Live AWS results
+
+Two t3.micro instances were deployed in us-east-1. The Python application discovered both, collected CPU utilization (0.24% and 0.15%) and generated a CSV report. Initial UNKNOWN classifications reflected initializing instance checks; subsequent AWS status checks were OK for both. The dashboard displayed live metrics, all four alarms were OK before testing, and a manually triggered CPU alarm delivered an SNS email.
+
+The notification test did not generate an actual CPU threshold breach. Final Python HEALTHY classification, alarm recovery and infrastructure cleanup remain pending evidence.
+
+[Sanitized live validation results](docs/live-validation.md)
 
 ## Quality checks
 

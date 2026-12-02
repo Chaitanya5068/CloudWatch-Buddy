@@ -19,4 +19,4 @@ Get-Content .\logs\monitoring.log -Tail 20
 
 ## Screenshot checklist
 
-Actual screenshots were not supplied. Capture the VS Code demo terminal, CSV opened in Excel, persistent log output, pytest coverage summary and successful GitHub Actions run. Save sanitized images in docs/screenshots/ and link them here. Do not include credentials or account identifiers. AWS console screenshots must wait for live deployment.
+Actual screenshots were not supplied. Capture the VS Code demo terminal, CSV opened in Excel, persistent log output, pytest coverage summary and successful GitHub Actions run. Save sanitized images in docs/screenshots/ and link them here. Do not include credentials or account identifiers. Live AWS validation is now documented separately in [live validation evidence](live-validation.md).

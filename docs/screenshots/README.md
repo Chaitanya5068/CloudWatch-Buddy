@@ -1,3 +1,3 @@
 # Screenshot evidence
 
-Capture actual local demo terminal, CSV report, log file, coverage output and GitHub CI screenshots here. No screenshots have been supplied yet. Avoid credentials and account identifiers. AWS console screenshots are pending live validation.
+Live AWS terminal, dashboard, subscription and notification screenshots were reviewed on 2 December 2026. Sanitized observations are recorded in [live validation](../live-validation.md). Raw screenshots are intentionally not published. Redact account IDs, email addresses, subscription IDs, instance identifiers, private IPs and credentials before adding images.

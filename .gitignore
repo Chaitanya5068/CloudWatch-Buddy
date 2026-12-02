@@ -29,3 +29,15 @@ logs/*
 .coverage
 htmlcov/
 .ruff_cache/
+
+# Additional local secrets and Terraform artifacts
+.aws/
+.env.*
+!.env.example
+credentials
+credentials.csv
+*.pem
+*.key
+*.tfvars.json
+crash.*.log
+*.tfstate*
