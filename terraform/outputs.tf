@@ -11,5 +11,14 @@ output "monitoring_policy_arn" {
 }
 
 output "dashboard_name" {
-  value = "CloudWatch-Buddy"
+  value = module.cloudwatch.dashboard_name
+}
+
+output "monitoring_config" {
+  value = {
+    AWS_REGION    = var.aws_region
+    PROJECT_TAG   = "CloudWatch-Buddy"
+    CPU_THRESHOLD = tostring(var.cpu_threshold)
+    METRIC_PERIOD = tostring(var.metric_period)
+  }
 }

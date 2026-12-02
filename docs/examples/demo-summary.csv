@@ -1,0 +1,7 @@
+instance_id,name,state,cpu_utilization,health
+i-demo-1,demo-buddy-ec2-1,running,24,HEALTHY
+i-demo-2,demo-buddy-ec2-2,running,92,WARNING
+i-demo-3,demo-buddy-ec2-3,stopped,,NOT_RUNNING
+i-demo-4,demo-buddy-ec2-4,running,45,CRITICAL
+i-demo-5,demo-buddy-ec2-5,running,,NO_DATA
+i-demo-6,demo-buddy-ec2-6,running,35,STALE_DATA
